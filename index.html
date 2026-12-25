@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School ERP | Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Student Management</h1>
+                <p>School Management Dashboard</p>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-section">
+
+            <div class="dashboard-card">
+                <div class="card-icon">👨‍🎓</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📚</div>
+                <div>
+                    <p>Available Courses</p>
+                    <h2 id="totalCourses">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ADD / UPDATE STUDENT -->
+        <section class="content-card">
+
+            <h2>Add / Update Student</h2>
+
+            <form id="studentForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Student Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Student Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="course"
+                    placeholder="Enter Course"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="Enter Age"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+        </section>
+
+        <!-- STUDENT RECORDS -->
+        <section class="content-card" id="studentSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>View, search, edit and manage student records</p>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by student name or email..."
+                >
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            School ERP Management System | Student Records
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

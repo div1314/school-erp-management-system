@@ -1,0 +1,385 @@
+
+/* =================================
+   SCHOOL ERP - PROFESSIONAL DESIGN
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #244b7a;
+    --primary-dark: #18375e;
+    --primary-light: #eaf1fa;
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --text: #243449;
+    --muted: #7b8798;
+    --border: #e5eaf1;
+    --success: #198754;
+    --danger: #dc3545;
+    --shadow: 0 5px 22px rgba(28, 48, 75, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* MAIN LAYOUT */
+
+.main-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 35px 45px;
+}
+
+/* HEADER */
+
+.top-header {
+    background: linear-gradient(
+        120deg,
+        #18375e,
+        #315f91
+    );
+    padding: 32px 35px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(24, 55, 94, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-header::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 35px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    right: -45px;
+    top: -90px;
+}
+
+.top-header h1 {
+    color: white;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.top-header p {
+    color: #d8e5f5;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+/* DASHBOARD */
+
+.dashboard-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 27px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(28, 48, 75, 0.11);
+}
+
+.dashboard-card::after {
+    content: "";
+    position: absolute;
+    height: 4px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #244b7a, #6a9ed4);
+}
+
+.card-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    background: var(--primary-light);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.dashboard-card h2 {
+    color: var(--primary-dark);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.content-card h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* FORM */
+
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+#studentForm input,
+#searchInput {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fbfcfe;
+    transition: all 0.2s ease;
+}
+
+#studentForm input::placeholder,
+#searchInput::placeholder {
+    color: #a0aaba;
+}
+
+#studentForm input:focus,
+#searchInput:focus {
+    border-color: #3976b5;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(57, 118, 181, 0.10);
+}
+
+/* SUBMIT BUTTON */
+
+#studentForm button {
+    grid-column: 1 / -1;
+    padding: 15px;
+    background: linear-gradient(120deg, #244b7a, #356ba5);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#studentForm button:hover {
+    background: linear-gradient(120deg, #18375e, #244b7a);
+    box-shadow: 0 5px 15px rgba(36, 75, 122, 0.2);
+    transform: translateY(-2px);
+}
+
+#studentForm button:active {
+    transform: translateY(0);
+}
+
+/* SEARCH */
+
+.search-container {
+    max-width: 480px;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+#searchInput {
+    padding: 15px 18px;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    background: white;
+}
+
+thead {
+    background: #edf3fa;
+}
+
+th {
+    padding: 17px 16px;
+    color: #244b7a;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px;
+    border-top: 1px solid #edf0f5;
+    color: #536174;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f5f8fc;
+}
+
+/* ACTION BUTTONS */
+
+td button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+td button:first-child {
+    background: #3478b9;
+}
+
+td button:first-child:hover {
+    background: #245b91;
+}
+
+td button:last-child {
+    background: #dc4c55;
+}
+
+td button:last-child:hover {
+    background: #bd303b;
+}
+
+/* FOOTER */
+
+.page-footer {
+    text-align: center;
+    color: #8995a5;
+    font-size: 12px;
+    padding: 22px 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .dashboard-section {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .top-header {
+        padding: 25px 22px;
+    }
+
+    .top-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-section {
+        grid-template-columns: 1fr;
+    }
+
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 20px 16px;
+    }
+
+    .dashboard-card {
+        padding: 21px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 27px;
+    }
+}
